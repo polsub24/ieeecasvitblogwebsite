@@ -35,9 +35,10 @@ app.post('/api/setup-admin', async (req, res) => {
         const hashedPassword = await bcrypt.hash('admin123', salt); // Default password
 
         const admin = new User({
-            name: 'Super Admin',
+            name: 'IEEE CAS Admin',
             email: 'admin@cas.org',
             password: hashedPassword,
+            profileImage: 'https://i.pravatar.cc/150?u=admin',
             role: 'admin'
         });
 
@@ -70,12 +71,12 @@ app.post('/api/login', async (req, res) => {
 // 3. Create New User (Protected: Admin Only)
 app.post('/api/users', verifyToken, isAdmin, async (req, res) => {
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password, role, profileImage } = req.body;
 
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(password, salt);
 
-        const newUser = new User({ name, email, password: hashedPassword, role });
+        const newUser = new User({ name, email, password: hashedPassword, role, profileImage });
         await newUser.save();
 
         res.status(201).json({ message: 'User created successfully' });
@@ -91,12 +92,14 @@ app.post('/api/users', verifyToken, isAdmin, async (req, res) => {
 // 4. Publish an Article (Protected: Logged in users only)
 app.post('/api/articles', verifyToken, async (req, res) => {
     try {
-        const { title, category, content } = req.body;
+        const { title, category, content, featuredImage, readTime } = req.body;
 
         const newArticle = new Article({
             title,
             category,
             content,
+            featuredImage,
+            readTime,
             author: req.user.id // Extracted from the JWT
         });
 
@@ -110,8 +113,8 @@ app.post('/api/articles', verifyToken, async (req, res) => {
 // 5. Get all Articles (Public: Anyone can read the blog)
 app.get('/api/articles', async (req, res) => {
     try {
-        // .populate() pulls in the author's name from the User collection
-        const articles = await Article.find().populate('author', 'name').sort({ createdAt: -1 });
+        // .populate() pulls in the author's name and profile image from the User collection
+        const articles = await Article.find().populate('author', 'name profileImage').sort({ createdAt: -1 });
         res.json(articles);
     } catch (error) {
         res.status(500).json({ error: error.message });

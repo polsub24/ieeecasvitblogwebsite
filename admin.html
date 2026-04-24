@@ -4,52 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - CAS Tech</title>
+    <title>Admin Dashboard | Horizone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #000000;
-            --bg-panel: #0a0a0a;
-            --bg-card: #141414;
-            --text-main: #f0f0f0;
-            --text-muted: #888888;
-            --accent-light: #9acd32;
-            --accent-dark: #2e8b57;
-            --gradient: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
+            --primary: #0f172a;
+            --accent: #3b82f6;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
+            font-family: 'Outfit', sans-serif;
         }
 
         body {
-            background-color: var(--bg-main);
+            background-color: var(--background);
             color: var(--text-main);
             display: flex;
             height: 100vh;
-            overflow: hidden;
         }
 
         /* Sidebar */
         aside {
-            width: 250px;
-            background-color: var(--bg-panel);
-            border-right: 1px solid #222;
-            padding: 2rem 1rem;
+            width: 280px;
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem 1.5rem;
             display: flex;
             flex-direction: column;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 2rem;
-            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
         }
 
         .nav-menu {
@@ -62,31 +67,32 @@
         }
 
         .nav-menu a {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
             padding: 0.8rem 1rem;
-            color: var(--text-muted);
+            color: rgba(255, 255, 255, 0.7);
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: var(--radius);
             transition: 0.2s;
+            font-weight: 500;
         }
 
         .nav-menu a:hover,
         .nav-menu a.active {
-            background-color: #1a1a1a;
-            color: var(--accent-light);
-            border-left: 3px solid var(--accent-light);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
         }
 
         .logout {
             margin-top: auto;
-            color: #ff5555 !important;
-            border-left-color: #ff5555 !important;
+            color: #f87171 !important;
         }
 
         /* Main Content */
         main {
             flex-grow: 1;
-            padding: 2rem 3rem;
+            padding: 2.5rem;
             overflow-y: auto;
         }
 
@@ -94,88 +100,89 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #222;
+            margin-bottom: 2.5rem;
         }
 
-        .user-badge {
-            background: #222;
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--surface);
             padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            border: 1px solid #333;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
 
-        /* Dashboard Grid */
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* Grid */
         .dashboard-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 2fr 1fr;
             gap: 2rem;
         }
 
         .card {
-            background-color: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid #222;
+            background-color: var(--surface);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
         }
 
         .card h2 {
             margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-            color: var(--accent-light);
-            border-bottom: 1px solid #333;
-            padding-bottom: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 700;
         }
 
-        /* Forms */
+        /* Form */
         .form-group {
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.5rem;
         }
 
         label {
             display: block;
             margin-bottom: 0.5rem;
-            color: var(--text-muted);
+            font-weight: 600;
             font-size: 0.9rem;
+            color: var(--text-muted);
         }
 
-        input[type="text"],
-        input[type="email"],
-        input[type="password"],
-        select,
-        textarea {
+        input, select, textarea {
             width: 100%;
-            padding: 0.8rem;
-            background-color: #000;
-            border: 1px solid #333;
-            color: var(--text-main);
-            border-radius: 4px;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
             outline: none;
-            transition: border-color 0.3s;
+            transition: border-color 0.2s;
         }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: var(--accent-dark);
+        input:focus, textarea:focus {
+            border-color: var(--accent);
         }
 
         textarea {
+            min-height: 200px;
             resize: vertical;
-            min-height: 120px;
         }
 
         button {
-            background: var(--gradient);
-            color: #000;
+            background-color: var(--accent);
+            color: white;
             border: none;
             padding: 0.8rem 1.5rem;
-            border-radius: 4px;
-            font-weight: bold;
+            border-radius: 8px;
+            font-weight: 700;
             cursor: pointer;
-            transition: opacity 0.3s;
+            transition: opacity 0.2s;
             width: 100%;
         }
 
@@ -183,20 +190,29 @@
             opacity: 0.9;
         }
 
-        /* Stats */
-        .stat-box {
-            background: #000;
-            border: 1px solid #333;
-            padding: 1rem;
-            border-radius: 6px;
-            text-align: center;
-            margin-bottom: 1rem;
+        .stats-grid {
+            display: grid;
+            gap: 1rem;
         }
 
-        .stat-number {
+        .stat-item {
+            padding: 1.5rem;
+            background: var(--background);
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-value {
             font-size: 2rem;
-            font-weight: bold;
-            color: var(--accent-light);
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
     </style>
 </head>
@@ -204,100 +220,112 @@
 <body>
 
     <aside>
-        <div class="logo">CAS Admin</div>
+        <a href="/" class="logo">H<span>orizone</span></a>
         <ul class="nav-menu">
             <li><a href="#" class="active">Dashboard</a></li>
             <li><a href="#">Write Post</a></li>
             <li><a href="#">Manage Content</a></li>
             <li><a href="#">User Management</a></li>
-            <li><a href="#">Site Settings</a></li>
+            <li><a href="#">Settings</a></li>
             <li><a href="#" class="logout">Logout</a></li>
         </ul>
     </aside>
 
     <main>
         <header>
-            <h1>Dashboard Overview</h1>
-            <div class="user-badge">Logged in as: <strong id="userNameDisplay">Super Admin</strong></div>
+            <h1>Admin Dashboard</h1>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"></div>
+                <span id="userNameDisplay">Super Admin</span>
+            </div>
         </header>
 
         <div class="dashboard-grid">
-
-            <div class="card" style="grid-column: 1 / -1;">
-                <h2>Draft New Post</h2>
+            <div class="card">
+                <h2>Create New Article</h2>
                 <form id="articleForm">
                     <div class="form-group">
-                        <label>Article Title</label>
-                        <input type="text" id="articleTitle" placeholder="e.g., Designing High-Speed PCBs in Altium" required>
+                        <label>Title</label>
+                        <input type="text" id="articleTitle" placeholder="Enter article title" required>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="articleCategory">
+                                <option>VLSI</option>
+                                <option>Embedded Systems</option>
+                                <option>Space Tech</option>
+                                <option>Communication</option>
+                                <option>AI/ML in Electronics</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Read Time (e.g., 5 mins read)</label>
+                            <input type="text" id="articleReadTime" placeholder="5 mins read">
+                        </div>
                     </div>
                     <div class="form-group">
-                        <label>Category</label>
-                        <select id="articleCategory">
-                            <option>VLSI</option>
-                            <option>Embedded Systems</option>
-                            <option>Space Tech</option>
-                            <option>Communication</option>
-                            <option>AI/ML in Electronics</option>
-                        </select>
+                        <label>Featured Image URL</label>
+                        <input type="text" id="articleImage" placeholder="https://unsplash.com/...">
                     </div>
                     <div class="form-group">
-                        <label>Content</label>
-                        <textarea id="articleContent" placeholder="Write your technical analysis here..." required></textarea>
+                        <label>Content (Markdown supported)</label>
+                        <textarea id="articleContent" placeholder="Write your content here..." required></textarea>
                     </div>
                     <button type="submit">Publish Article</button>
                 </form>
             </div>
 
-            <div class="card" id="userManagementCard">
-                <h2>Create New Author</h2>
-                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Only Central Admins can
-                    provision new accounts.</p>
-                <form id="userForm">
-                    <div class="form-group">
-                        <label>Full Name</label>
-                        <input type="text" id="newUserName" placeholder="Jane Doe" required>
+            <div class="stats-grid">
+                <div class="card">
+                    <h2>Platform Stats</h2>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">124</div>
+                            <div class="stat-label">Total Articles</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">12k</div>
+                            <div class="stat-label">Views This Month</div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Email Address</label>
-                        <input type="email" id="newUserEmail" placeholder="jane@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Password</label>
-                        <input type="password" id="newUserPassword" placeholder="••••••••" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Role</label>
-                        <select id="newUserRole">
-                            <option value="author">Author (Can post)</option>
-                            <option value="editor">Editor (Can edit others)</option>
-                            <option value="admin">Admin (Full access)</option>
-                        </select>
-                    </div>
-                    <button type="submit">Create User Account</button>
-                </form>
-            </div>
+                </div>
 
-            <div class="card">
-                <h2>Platform Statistics</h2>
-                <div class="stat-box">
-                    <div class="stat-number">42</div>
-                    <div>Published Articles</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">8</div>
-                    <div>Active Authors</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-number">1.2k</div>
-                    <div>Monthly Readers</div>
+                <div class="card" id="userManagementCard">
+                    <h2>Add New Author</h2>
+                    <form id="userForm">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="newUserName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="newUserEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="newUserPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Profile Image URL</label>
+                            <input type="text" id="newUserImage" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select id="newUserRole">
+                                <option value="author">Author</option>
+                                <option value="editor">Editor</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit">Create User</button>
+                    </form>
                 </div>
             </div>
-
         </div>
     </main>
 
     <script>
-        // Auth Check
         const token = localStorage.getItem('token');
         const user = JSON.parse(localStorage.getItem('user'));
 
@@ -306,68 +334,73 @@
         }
 
         document.getElementById('userNameDisplay').textContent = user.name;
-
-        // Hide user management if not admin
         if (user.role !== 'admin') {
             document.getElementById('userManagementCard').style.display = 'none';
         }
 
-        // Article Publishing
+        // Article Submission
         document.getElementById('articleForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const title = document.getElementById('articleTitle').value;
-            const category = document.getElementById('articleCategory').value;
-            const content = document.getElementById('articleContent').value;
+            const data = {
+                title: document.getElementById('articleTitle').value,
+                category: document.getElementById('articleCategory').value,
+                readTime: document.getElementById('articleReadTime').value,
+                featuredImage: document.getElementById('articleImage').value,
+                content: document.getElementById('articleContent').value
+            };
 
             try {
                 const res = await fetch('/api/articles', {
                     method: 'POST',
-                    headers: { 
+                    headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify({ title, category, content })
+                    body: JSON.stringify(data)
                 });
 
                 if (res.ok) {
-                    alert('Article published!');
+                    alert('Article published successfully!');
                     e.target.reset();
                 } else {
-                    const data = await res.json();
-                    alert('Error: ' + data.message);
+                    const err = await res.json();
+                    alert('Error: ' + err.message);
                 }
             } catch (err) {
-                alert('Server error');
+                alert('Connection error');
             }
         });
 
         // User Creation
         document.getElementById('userForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            const name = document.getElementById('newUserName').value;
-            const email = document.getElementById('newUserEmail').value;
-            const password = document.getElementById('newUserPassword').value;
-            const role = document.getElementById('newUserRole').value;
+            const data = {
+                name: document.getElementById('newUserName').value,
+                email: document.getElementById('newUserEmail').value,
+                password: document.getElementById('newUserPassword').value,
+                profileImage: document.getElementById('newUserImage').value,
+                role: document.getElementById('newUserRole').value
+            };
 
             try {
                 const res = await fetch('/api/users', {
                     method: 'POST',
-                    headers: { 
+                    headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
-                    body: JSON.stringify({ name, email, password, role })
+                    body: JSON.stringify(data)
                 });
 
                 if (res.ok) {
-                    alert('User created!');
+                    alert('User created successfully!');
                     e.target.reset();
                 } else {
-                    const data = await res.json();
-                    alert('Error: ' + data.message);
+                    const err = await res.json();
+                    alert('Error: ' + err.message);
                 }
             } catch (err) {
-                alert('Server error');
+                alert('Connection error');
             }
         });
 

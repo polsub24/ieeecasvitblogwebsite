@@ -4,214 +4,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CAS Tech Blog</title>
-    <style>
-        :root {
-            --bg-main: #000000;
-            --bg-card: #111111;
-            --bg-hover: #1a1a1a;
-            --text-main: #f0f0f0;
-            --text-muted: #888888;
-            --accent-light: #9acd32;
-            /* Lime green from logo */
-            --accent-dark: #2e8b57;
-            /* Deep green from logo */
-            --gradient: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            border-bottom: 1px solid #333;
-            background: #050505;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-            list-style: none;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent-light);
-        }
-
-        /* Hero Section */
-        header {
-            text-align: center;
-            padding: 4rem 20px;
-            border-bottom: 1px solid #222;
-        }
-
-        header h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        header p {
-            color: var(--text-muted);
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Blog Grid */
-        main {
-            padding: 3rem 5%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--accent-light);
-            padding-left: 10px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        /* Article Cards */
-        .card {
-            background-color: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: 1px solid #222;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(46, 139, 87, 0.2);
-            border-color: var(--accent-dark);
-        }
-
-        .card-img {
-            width: 100%;
-            height: 180px;
-            background: #222;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #555;
-        }
-
-        .card-content {
-            padding: 1.5rem;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 0.2rem 0.8rem;
-            background: var(--gradient);
-            color: #000;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .read-more {
-            color: var(--accent-light);
-            text-decoration: none;
-            font-weight: bold;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .read-more:hover {
-            color: var(--text-main);
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid #333;
-            margin-top: 3rem;
-            color: var(--text-muted);
-        }
-    </style>
+    <title>Horizone | Tech & Electronics Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
 
     <nav>
-        <div class="logo" style="cursor:pointer" onclick="window.location.reload()">CAS Circuits</div>
-        <ul class="nav-links">
-            <li><a href="#" class="category-link">VLSI</a></li>
-            <li><a href="#" class="category-link">Embedded Systems</a></li>
-            <li><a href="#" class="category-link">Space Tech</a></li>
-            <li><a href="#" class="category-link">Communication</a></li>
-            <li><a href="#" class="category-link">AI/ML in Electronics</a></li>
+        <a href="/" class="nav-brand"><span>IEEE CAS VIT</span></a>
+        <ul class="nav-menu">
+            <li><a href="#">VLSI</a></li>
+            <li><a href="#">Embedded</a></li>
+            <li><a href="#">Space Tech</a></li>
+            <li><a href="#">AI/ML</a></li>
+            <li><a href="#">Circuits</a></li>
         </ul>
+        <div class="nav-actions">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" placeholder="Search articles...">
+            </div>
+            <a href="/login.html" class="btn-login">Log In</a>
+            <a href="/login.html" class="btn-signup">Sign Up</a>
+        </div>
     </nav>
 
-    <header>
-        <h1>Engineering the Future</h1>
-        <p>Insights into silicon, embedded architectures, orbital hardware, and intelligent circuits.</p>
+    <section class="hero" id="heroSection">
+        <div class="hero-card">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=2000"
+                alt="Hero" class="hero-img">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="category-badge">Featured Article</span>
+                <h1 class="hero-title">Engineering the Future of Intelligent Circuits</h1>
+                <div class="hero-meta">
+                    <img src="https://i.pravatar.cc/150?u=admin" alt="Author" class="author-avatar">
+                    <div class="hero-author-info">
+                        <span class="hero-author-name">IEEE CAS Admin</span>
+                        <span class="hero-date">Jan 24, 2024 • 12 mins read</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <header class="blog-header">
+        <h2 class="blog-title">Tech Blog</h2>
+        <p class="blog-desc">Exploring the intersection of circuits, systems, and the future of technology.</p>
+
+        <div class="filter-bar">
+            <div class="filters">
+                <button class="filter-btn active" data-category="All">All</button>
+                <button class="filter-btn" data-category="VLSI">VLSI</button>
+                <button class="filter-btn" data-category="Embedded Systems">Embedded</button>
+                <button class="filter-btn" data-category="Space Tech">Space Tech</button>
+                <button class="filter-btn" data-category="AI/ML in Electronics">AI/ML</button>
+                <button class="filter-btn" data-category="Communication">Communication</button>
+            </div>
+            <div class="sort-dropdown">
+                Sort by:
+                <select class="sort-select">
+                    <option>Newest</option>
+                    <option>Oldest</option>
+                    <option>Popular</option>
+                </select>
+            </div>
+        </div>
     </header>
 
-    <main>
-        <h2 class="section-title" id="feedTitle">Latest Articles</h2>
-        <div class="grid" id="articlesGrid">
-            <!-- Articles will be loaded here -->
-            <p>Loading articles...</p>
-        </div>
+    <main class="articles-grid" id="articlesGrid">
+        <!-- Articles will be loaded here -->
+        <p>Loading articles...</p>
     </main>
 
     <footer>
-        <p>&copy; 2026 CAS Circuits Tech Blog. All rights reserved.</p>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><span>IEEE CAS VIT</span></div>
+                <p class="footer-desc">Our mission is to equip modern engineers with cutting-edge insights and knowledge
+                    that elevate every innovation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>About</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Get Updates</h4>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="newsletter-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 IEEE CAS VIT. All rights reserved.</span>
+            <div class="footer-legal">
+                <a href="#" style="color:white; opacity: 0.6; text-decoration: none; margin-left: 20px;">Privacy
+                    Policy</a>
+                <a href="#" style="color:white; opacity: 0.6; text-decoration: none; margin-left: 20px;">Terms of
+                    Service</a>
+            </div>
+        </div>
     </footer>
 
     <script>
@@ -221,6 +134,12 @@
             try {
                 const response = await fetch('/api/articles');
                 allArticles = await response.json();
+
+                // Set first article as hero if available
+                if (allArticles.length > 0) {
+                    updateHero(allArticles[0]);
+                }
+
                 renderArticles(allArticles);
             } catch (err) {
                 console.error('Error fetching articles:', err);
@@ -228,40 +147,65 @@
             }
         }
 
+        function updateHero(article) {
+            const hero = document.getElementById('heroSection');
+            hero.innerHTML = `
+                <div class="hero-card">
+                    <img src="${article.featuredImage || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=2000'}" alt="Hero" class="hero-img">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <span class="category-badge">${article.category}</span>
+                        <h1 class="hero-title">${article.title}</h1>
+                        <div class="hero-meta">
+                            <img src="${article.author?.profileImage || 'https://i.pravatar.cc/150?u=default'}" alt="Author" class="author-avatar">
+                            <div class="hero-author-info">
+                                <span class="hero-author-name">${article.author?.name || 'Anonymous'}</span>
+                                <span class="hero-date">${new Date(article.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • ${article.readTime || '5 mins read'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         function renderArticles(articles) {
             const grid = document.getElementById('articlesGrid');
-            
+
             if (articles.length === 0) {
                 grid.innerHTML = '<p>No articles found.</p>';
                 return;
             }
 
             grid.innerHTML = articles.map(article => `
-                <article class="card">
-                    <div class="card-img" style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a);">
-                        [${article.category}]
+                <a href="#" class="article-card">
+                    <div class="article-img-wrapper">
+                        <img src="${article.featuredImage || 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=1000'}" alt="${article.title}" class="article-img">
+                        <span class="article-card-badge">${article.category}</span>
                     </div>
-                    <div class="card-content">
-                        <span class="tag">${article.category}</span>
-                        <h3>${article.title}</h3>
-                        <p>${article.content.substring(0, 150)}...</p>
-                        <div style="font-size: 0.8rem; color: #888; margin-bottom: 1rem;">
-                            By ${article.author ? article.author.name : 'Unknown'} | 
-                            ${new Date(article.createdAt).toLocaleDateString()}
-                        </div>
-                        <a href="#" class="read-more">Read Article &rarr;</a>
+                    <span class="article-date-time">
+                        ${new Date(article.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} • ${article.readTime || '5 mins read'}
+                    </span>
+                    <h3 class="article-title">${article.title}</h3>
+                    <p class="article-excerpt">${article.content.substring(0, 120)}...</p>
+                    <div class="article-author">
+                        <img src="${article.author?.profileImage || 'https://i.pravatar.cc/150?u=default'}" alt="${article.author?.name}" class="author-img">
+                        <span class="author-name">${article.author?.name || 'Anonymous'}</span>
                     </div>
-                </article>
+                </a>
             `).join('');
         }
 
         // Category Filtering
-        document.querySelectorAll('.category-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const category = e.target.textContent;
-                const filtered = allArticles.filter(a => a.category === category);
-                document.getElementById('feedTitle').textContent = category + ' Articles';
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+                const filtered = category === 'All'
+                    ? allArticles
+                    : allArticles.filter(a => a.category === category);
+
                 renderArticles(filtered);
             });
         });
