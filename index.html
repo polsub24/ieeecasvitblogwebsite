@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAS Tech Blog</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-card: #111111;
+            --bg-hover: #1a1a1a;
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+            --accent-light: #9acd32;
+            /* Lime green from logo */
+            --accent-dark: #2e8b57;
+            /* Deep green from logo */
+            --gradient: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            border-bottom: 1px solid #333;
+            background: #050505;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Hero Section */
+        header {
+            text-align: center;
+            padding: 4rem 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Blog Grid */
+        main {
+            padding: 3rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent-light);
+            padding-left: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Article Cards */
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #222;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(46, 139, 87, 0.2);
+            border-color: var(--accent-dark);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            background: var(--gradient);
+            color: #000;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .read-more {
+            color: var(--accent-light);
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .read-more:hover {
+            color: var(--text-main);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #333;
+            margin-top: 3rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo" style="cursor:pointer" onclick="window.location.reload()">CAS Circuits</div>
+        <ul class="nav-links">
+            <li><a href="#" class="category-link">VLSI</a></li>
+            <li><a href="#" class="category-link">Embedded Systems</a></li>
+            <li><a href="#" class="category-link">Space Tech</a></li>
+            <li><a href="#" class="category-link">Communication</a></li>
+            <li><a href="#" class="category-link">AI/ML in Electronics</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Engineering the Future</h1>
+        <p>Insights into silicon, embedded architectures, orbital hardware, and intelligent circuits.</p>
+    </header>
+
+    <main>
+        <h2 class="section-title" id="feedTitle">Latest Articles</h2>
+        <div class="grid" id="articlesGrid">
+            <!-- Articles will be loaded here -->
+            <p>Loading articles...</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 CAS Circuits Tech Blog. All rights reserved.</p>
+    </footer>
+
+    <script>
+        let allArticles = [];
+
+        async function fetchArticles() {
+            try {
+                const response = await fetch('/api/articles');
+                allArticles = await response.json();
+                renderArticles(allArticles);
+            } catch (err) {
+                console.error('Error fetching articles:', err);
+                document.getElementById('articlesGrid').innerHTML = '<p>Error loading articles.</p>';
+            }
+        }
+
+        function renderArticles(articles) {
+            const grid = document.getElementById('articlesGrid');
+            
+            if (articles.length === 0) {
+                grid.innerHTML = '<p>No articles found.</p>';
+                return;
+            }
+
+            grid.innerHTML = articles.map(article => `
+                <article class="card">
+                    <div class="card-img" style="background: linear-gradient(45deg, #1a1a1a, #2a2a2a);">
+                        [${article.category}]
+                    </div>
+                    <div class="card-content">
+                        <span class="tag">${article.category}</span>
+                        <h3>${article.title}</h3>
+                        <p>${article.content.substring(0, 150)}...</p>
+                        <div style="font-size: 0.8rem; color: #888; margin-bottom: 1rem;">
+                            By ${article.author ? article.author.name : 'Unknown'} | 
+                            ${new Date(article.createdAt).toLocaleDateString()}
+                        </div>
+                        <a href="#" class="read-more">Read Article &rarr;</a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Category Filtering
+        document.querySelectorAll('.category-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = e.target.textContent;
+                const filtered = allArticles.filter(a => a.category === category);
+                document.getElementById('feedTitle').textContent = category + ' Articles';
+                renderArticles(filtered);
+            });
+        });
+
+        fetchArticles();
+    </script>
+</body>
+
+</html>

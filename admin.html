@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CAS Tech</title>
+    <style>
+        :root {
+            --bg-main: #000000;
+            --bg-panel: #0a0a0a;
+            --bg-card: #141414;
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+            --accent-light: #9acd32;
+            --accent-dark: #2e8b57;
+            --gradient: linear-gradient(135deg, var(--accent-light), var(--accent-dark));
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        aside {
+            width: 250px;
+            background-color: var(--bg-panel);
+            border-right: 1px solid #222;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .nav-menu {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .nav-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 0.8rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background-color: #1a1a1a;
+            color: var(--accent-light);
+            border-left: 3px solid var(--accent-light);
+        }
+
+        .logout {
+            margin-top: auto;
+            color: #ff5555 !important;
+            border-left-color: #ff5555 !important;
+        }
+
+        /* Main Content */
+        main {
+            flex-grow: 1;
+            padding: 2rem 3rem;
+            overflow-y: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #222;
+        }
+
+        .user-badge {
+            background: #222;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #333;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #222;
+        }
+
+        .card h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            color: var(--accent-light);
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: #000;
+            border: 1px solid #333;
+            color: var(--text-main);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--accent-dark);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background: var(--gradient);
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* Stats */
+        .stat-box {
+            background: #000;
+            border: 1px solid #333;
+            padding: 1rem;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-light);
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside>
+        <div class="logo">CAS Admin</div>
+        <ul class="nav-menu">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Write Post</a></li>
+            <li><a href="#">Manage Content</a></li>
+            <li><a href="#">User Management</a></li>
+            <li><a href="#">Site Settings</a></li>
+            <li><a href="#" class="logout">Logout</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Dashboard Overview</h1>
+            <div class="user-badge">Logged in as: <strong id="userNameDisplay">Super Admin</strong></div>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <div class="card" style="grid-column: 1 / -1;">
+                <h2>Draft New Post</h2>
+                <form id="articleForm">
+                    <div class="form-group">
+                        <label>Article Title</label>
+                        <input type="text" id="articleTitle" placeholder="e.g., Designing High-Speed PCBs in Altium" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="articleCategory">
+                            <option>VLSI</option>
+                            <option>Embedded Systems</option>
+                            <option>Space Tech</option>
+                            <option>Communication</option>
+                            <option>AI/ML in Electronics</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea id="articleContent" placeholder="Write your technical analysis here..." required></textarea>
+                    </div>
+                    <button type="submit">Publish Article</button>
+                </form>
+            </div>
+
+            <div class="card" id="userManagementCard">
+                <h2>Create New Author</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Only Central Admins can
+                    provision new accounts.</p>
+                <form id="userForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="newUserName" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="newUserEmail" placeholder="jane@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="newUserPassword" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select id="newUserRole">
+                            <option value="author">Author (Can post)</option>
+                            <option value="editor">Editor (Can edit others)</option>
+                            <option value="admin">Admin (Full access)</option>
+                        </select>
+                    </div>
+                    <button type="submit">Create User Account</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Platform Statistics</h2>
+                <div class="stat-box">
+                    <div class="stat-number">42</div>
+                    <div>Published Articles</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">8</div>
+                    <div>Active Authors</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1.2k</div>
+                    <div>Monthly Readers</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Auth Check
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user'));
+
+        if (!token || !user) {
+            window.location.href = '/login.html';
+        }
+
+        document.getElementById('userNameDisplay').textContent = user.name;
+
+        // Hide user management if not admin
+        if (user.role !== 'admin') {
+            document.getElementById('userManagementCard').style.display = 'none';
+        }
+
+        // Article Publishing
+        document.getElementById('articleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const title = document.getElementById('articleTitle').value;
+            const category = document.getElementById('articleCategory').value;
+            const content = document.getElementById('articleContent').value;
+
+            try {
+                const res = await fetch('/api/articles', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ title, category, content })
+                });
+
+                if (res.ok) {
+                    alert('Article published!');
+                    e.target.reset();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Server error');
+            }
+        });
+
+        // User Creation
+        document.getElementById('userForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('newUserName').value;
+            const email = document.getElementById('newUserEmail').value;
+            const password = document.getElementById('newUserPassword').value;
+            const role = document.getElementById('newUserRole').value;
+
+            try {
+                const res = await fetch('/api/users', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ name, email, password, role })
+                });
+
+                if (res.ok) {
+                    alert('User created!');
+                    e.target.reset();
+                } else {
+                    const data = await res.json();
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                alert('Server error');
+            }
+        });
+
+        // Logout
+        document.querySelector('.logout').addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/login.html';
+        });
+    </script>
+</body>
+
+</html>
